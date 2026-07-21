@@ -641,7 +641,7 @@ perceptual grouping to explain lightness perception (@fig-koffka_ring).
 
 
 :::{.column-margin}
-Kurt Koffka, born in Berlin in 1886, published his \booktitle{Principles of Gestalt Psychology} in 1935, after moving to the USA in 1924.
+Kurt Koffka, born in Berlin in 1886, published his *Principles of Gestalt Psychology* in 1935, after moving to the USA in 1924.
 :::
 
 ![(a) A ring of uniform gray. (b) Koffka ring and (c) a variant

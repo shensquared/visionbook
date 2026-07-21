@@ -336,7 +336,6 @@ Distributions of cones in the fovea of a Monkey [@Curcio1990]. The image shows a
 The analysis we have presented in this chapter assumes signals of infinite length. However, images will have a finite size. The same results can be applied by extending the image to infinity with zero padding.
 
 ## Anti-Aliasing Filter
-\index{Filter!Anti-aliasing}
 
 Sampling with the wrong frequency has interesting effects in 2D. @fig-aliasingFTzebra (a) shows an example of a picture downsampled at different resolutions (412×512, 103×128, 52×64, and 26×32) and then reconstructed to the original resolution (412×512 pixels). For the figures, as we do not have access to the continuous image, we always work with sampled versions. But the original image is very high resolution and we can think of it as being the continuous image.
 

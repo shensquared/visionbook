@@ -211,7 +211,7 @@ the mean and variance be *functions* of an underlying continuous
 variable. 
 
 :::{.column-margin}
-You can think of a function as the \textit{infinite set} of values a variable takes on over some domain.
+You can think of a function as the *infinite set* of values a variable takes on over some domain.
 :::
 
 

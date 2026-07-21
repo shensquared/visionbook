@@ -27,7 +27,7 @@ In the simplest setting, called **zeroth-order optimization**, the update functi
 
 For **gradient-based optimization**, also called **first-order optimization**, the update function takes as input the gradient of the cost with respect to the parameters at the current operating point, $\nabla_{\theta}J(\theta)$. This reveals hugely useful information about the loss that directly tells us how to minimize it: just move in the direction of steepest descent, that is, the gradient direction.
 
-Higher-order optimization methods observe higher-order derivatives of the loss, such as the Hessian $H$, which tells you how the landscape is locally curving. The Hessian is costly to compute, but many methods use approximations to the Hessian, or other properties related to loss curvature, and these are growing in popularity~\cite{martens2015optimizing,foret2020sharpness}.
+Higher-order optimization methods observe higher-order derivatives of the loss, such as the Hessian $H$, which tells you how the landscape is locally curving. The Hessian is costly to compute, but many methods use approximations to the Hessian, or other properties related to loss curvature, and these are growing in popularity [@martens2015optimizing; @foret2020sharpness].
 
 ## Basic Gradient Descent
 
@@ -35,7 +35,7 @@ The simplest version of gradient descent just takes a step in the gradient direc
 
 ![Gradient descent `GD`. Optimizing a cost function $J: \theta \rightarrow \mathbb{R}$ by descending the gradient $\nabla_{\theta} J$.](./figures/gradient_descent/alg1.png){#alg-gradient_descent_basic_gradient_descent}
 
-This algorithm has two hyperparameters, the **learning rate** $\eta$, which controls the step size (learning rate times gradient magnitude), and the number of steps $K$. If the learning rate is sufficiently small and the initial parameter vector $\theta^0$ is random, then this algorithm will almost surely converge to a local minimum of $J$ as $K \rightarrow \infty$~\cite{lee2016gradient}. However, to descend more quickly, it can be useful to set the learning rate to a higher value. 
+This algorithm has two hyperparameters, the **learning rate** $\eta$, which controls the step size (learning rate times gradient magnitude), and the number of steps $K$. If the learning rate is sufficiently small and the initial parameter vector $\theta^0$ is random, then this algorithm will almost surely converge to a local minimum of $J$ as $K \rightarrow \infty$ [@lee2016gradient]. However, to descend more quickly, it can be useful to set the learning rate to a higher value. 
 
 ## Learning Rate Schedules
 
@@ -56,18 +56,18 @@ $$
 $$
 
 :::{.column-margin}
-One downside of linear decay is that it depends on the total number of steps $K$. This makes it hard to compare optimization runs of different lengths. This is something to also be aware of in more advanced learning rate schedules, such as cosine decay~\cite{loshchilov2016sgdr}, which also have different behavior for different settings of $K$.
+One downside of linear decay is that it depends on the total number of steps $K$. This makes it hard to compare optimization runs of different lengths. This is something to also be aware of in more advanced learning rate schedules, such as cosine decay [@loshchilov2016sgdr], which also have different behavior for different settings of $K$.
 :::
 
 The $\beta$ and $M$ are additional hyperparameters of these methods. The general approach of learning rate decay is summarized in @alg-gradient_descent_gradient_descent_with_lr_decay.
 
 ![Gradient descent with learning rate decay algorithm.](./figures/gradient_descent/alg2.png){#alg-gradient_descent_gradient_descent_with_lr_decay}
 
-Variations on this algorithm include only decaying the learning rate when a plateau is reached (i.e., when the loss is not decreasing for many iterations in a row), or decaying the learning rate according to more complex nonlinear schedules, such as one shaped like a cosine function~\cite{loshchilov2016sgdr}.
+Variations on this algorithm include only decaying the learning rate when a plateau is reached (i.e., when the loss is not decreasing for many iterations in a row), or decaying the learning rate according to more complex nonlinear schedules, such as one shaped like a cosine function [@loshchilov2016sgdr].
 
 ## Momentum
 
-Could we do a smarter update than just taking a step in the direction of the gradient? Of the countless ideas that have been proposed, one of the few that has stuck is **momentum**~\cite{polyak1964some,sutskever2013importance}. Momentum makes the analogy to skiing even more precise: momentum is like the inertia of the skier, carrying them over the little bumps and imperfections in the ski slope and increasing their speed as they descend along a straight path. In math, momentum just means that we set the parameter update to be a direction $\mathbf{v}^{k+1}$, given by a weighted combination of the previous update direction, $\mathbf{v}^{k}$, plus the current negative gradient:
+Could we do a smarter update than just taking a step in the direction of the gradient? Of the countless ideas that have been proposed, one of the few that has stuck is **momentum** [@polyak1964some; @sutskever2013importance]. Momentum makes the analogy to skiing even more precise: momentum is like the inertia of the skier, carrying them over the little bumps and imperfections in the ski slope and increasing their speed as they descend along a straight path. In math, momentum just means that we set the parameter update to be a direction $\mathbf{v}^{k+1}$, given by a weighted combination of the previous update direction, $\mathbf{v}^{k}$, plus the current negative gradient:
 $$
 \mathbf{v}^{k+1} = \mu \mathbf{v}^{k} - \eta\nabla_{\theta} J(\theta^k)
 $$
@@ -79,13 +79,13 @@ The weight $\mu$ in this combination is a new hyperparameter, sometimes simply c
 
 ![(left) A simple loss function $J = \texttt{abs}(\theta)$. (right) Optimization trajectory for three different settings of momentum $\mu$. White line indicates value of the parameter at each iteration of optimization, starting at top and progressing to bottom. Color is value of the loss. Red dot is location where loss first reaches within $0.01$ of optimal value.](./figures/gradient_descent/momentum_out1.png){#fig-gradient_descent-momentum_out1}
 
-It is also possible to come up with other kinds of momentum, which bias the update direction based on some accumulated information from previous updates. Two popular alternatives, which you can read up on elsewhere, are Nesterov's accelerated gradient~\cite{nesterov1983method} and Adam~\cite{kingma2014adam}.
+It is also possible to come up with other kinds of momentum, which bias the update direction based on some accumulated information from previous updates. Two popular alternatives, which you can read up on elsewhere, are Nesterov's accelerated gradient [@nesterov1983method] and Adam [@kingma2014adam].
 
 ## What Kinds of Functions Can Be Minimized with Gradient Descent?
 
 What if a function is not differentiable? Can we still use gradient descent? Sometimes! The property we need is that we can get a meaningful signal as to how to perturb the function's parameters in order to reduce the loss. This property is *not* the same as differentiability defined in math textbooks. A function may be differentiable but not give useful gradients (e.g., if the gradient is zero everywhere), and a function may be nondifferentiable (at certain points) but still allow for meaningful gradient-based updates (e.g., \texttt{abs}).
 
-@fig-gradient_descent-grad_descent_simple_examples gives examples of different types of functions being minimized with gradient descent. @fig-gradient_descent-grad_descent_simple_examples (b) and @fig-gradient_descent-grad_descent_simple_examples (d) are cases where the function is discontinuous, and the analytical derivative is undefined at the discontinuity. Surprisingly, in @fig-gradient_descent-grad_descent_simple_examples (b), this is not a problem for gradient descent. This is because the gradient descent algorithm we are using here (the one used by Pytorch~\cite{paszke2019pytorch}) uses a **one-sided derivative** at the discontinuity, that is, we set the gradient at the discontinuity to be equal to the gradient value an infinitesimal step away from the discontinuity in a fixed arbitrary direction. Under the hood, for each atomic discontinuous operation, Pytorch requires that we define its gradients at the discontinuities, and the one-sided gradient is a standard choice. This is why it can be fine in deep learning to use functions like rectified nonlinear units (ReLU), which are common in deep networks and have discontinuous gradients.
+@fig-gradient_descent-grad_descent_simple_examples gives examples of different types of functions being minimized with gradient descent. @fig-gradient_descent-grad_descent_simple_examples (b) and @fig-gradient_descent-grad_descent_simple_examples (d) are cases where the function is discontinuous, and the analytical derivative is undefined at the discontinuity. Surprisingly, in @fig-gradient_descent-grad_descent_simple_examples (b), this is not a problem for gradient descent. This is because the gradient descent algorithm we are using here (the one used by Pytorch [@paszke2019pytorch]) uses a **one-sided derivative** at the discontinuity, that is, we set the gradient at the discontinuity to be equal to the gradient value an infinitesimal step away from the discontinuity in a fixed arbitrary direction. Under the hood, for each atomic discontinuous operation, Pytorch requires that we define its gradients at the discontinuities, and the one-sided gradient is a standard choice. This is why it can be fine in deep learning to use functions like rectified nonlinear units (ReLU), which are common in deep networks and have discontinuous gradients.
 
 @fig-gradient_descent-grad_descent_simple_examples (c) and (e) give cases where the function is continuous, but the gradients are not well-behaved. In @fig-gradient_descent-grad_descent_simple_examples (c) we have a gradient that has nearly **vanished**, that is, it is near zero everywhere, and gradient descent, with a fixed learning rate, will therefore be slow. @fig-gradient_descent-grad_descent_simple_examples (e) shows the opposite scenario: the gradient at the minimizer goes to infinity; we call this an **exploding gradient**, and this leads to failures of convergence. 
 
@@ -98,7 +98,7 @@ Finally, @fig-gradient_descent-grad_descent_simple_examples (f) shows one more p
 
 What about minimizing functions like @fig-gradient_descent-grad_descent_simple_examples (d), where the gradient is zero almost everywhere? This is a case where gradient descent truly struggles. However, it is often possible to transform such a problem into one that can be treated with gradient descent. Remember that the key property of a gradient, from the perspective of optimization, is that it is a locally loss-minimizing direction in parameter space. Most gradient-based optimizers don't really need true gradients; instead, their update functions are compatible with a broader family of local loss-minimizing directions, $\mathbf{v}$. 
 
-Besides the true gradient, what are some other good choices for $\mathbf{v}$? One common idea is to set $\mathbf{v}$ to be the gradient of a **surrogate loss** function, which is a function, $J_{\texttt{surr}}$, with meaningful (non-zero) gradients that approximates $J$. An example might be a smoothed version of $J$. Another way to get $\mathbf{v}$ is to compute it by sampling perturbations of $\theta$, and seeing which perturbation leads to lower loss. In this strategy, we evaluate $J(\theta+\epsilon)$ for a set of perturbations $\epsilon$, then move toward the $\epsilon$'s that decreased the loss. Approaches of this kind are sometimes called **evolution strategies**~\cite{beyer2002evolution, salimans2017evolution}, and a basic version of this algorithm is given in @alg-gradient_descent_ES.
+Besides the true gradient, what are some other good choices for $\mathbf{v}$? One common idea is to set $\mathbf{v}$ to be the gradient of a **surrogate loss** function, which is a function, $J_{\texttt{surr}}$, with meaningful (non-zero) gradients that approximates $J$. An example might be a smoothed version of $J$. Another way to get $\mathbf{v}$ is to compute it by sampling perturbations of $\theta$, and seeing which perturbation leads to lower loss. In this strategy, we evaluate $J(\theta+\epsilon)$ for a set of perturbations $\epsilon$, then move toward the $\epsilon$'s that decreased the loss. Approaches of this kind are sometimes called **evolution strategies** [@beyer2002evolution; @salimans2017evolution], and a basic version of this algorithm is given in @alg-gradient_descent_ES.
 
 ![Evolution strategy algorithm.](./figures/gradient_descent/alg4.png){#alg-gradient_descent_ES}
 
@@ -150,7 +150,7 @@ The full description of SGD is given in @alg-gradient_descent_SGD.
 
 ![Stochastic gradient descent algorithm. Stochastic gradient descent estimates the gradient from a stochastic subset (batch) of the full training data, and makes an update on that basis.](./figures/gradient_descent/alg6.png){#alg-gradient_descent_SGD}
 
-`SGD` has a number of useful properties beyond just being faster to compute than `GD`. Because each step of descent is somewhat random, $\texttt{SGD}$ can jump over small bumps in the loss landscape, as long those bumps disappear for some randomly sampled batches. Another important property is that $\texttt{SGD}$ can implicitly regularize the learning problem. For example, for linear problems (i.e., $f_\theta$ is linear), then if there are multiple parameter settings that minimize the loss, $\texttt{SGD}$ will often converge to the solution with minimum parameter norm~\cite{zhang2021understanding}.
+`SGD` has a number of useful properties beyond just being faster to compute than `GD`. Because each step of descent is somewhat random, $\texttt{SGD}$ can jump over small bumps in the loss landscape, as long those bumps disappear for some randomly sampled batches. Another important property is that $\texttt{SGD}$ can implicitly regularize the learning problem. For example, for linear problems (i.e., $f_\theta$ is linear), then if there are multiple parameter settings that minimize the loss, $\texttt{SGD}$ will often converge to the solution with minimum parameter norm [@zhang2021understanding].
 
 
 ## Concluding Remarks

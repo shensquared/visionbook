@@ -289,7 +289,7 @@ We visualize the values that the neurons take on as a function of $x_1$
 and $x_2$ in @fig-neural_nets-simple_MLP_network_values:
 
 
-![Values of hidden units and output unit for the MLP shown in \fig{\ref{fig-neural_nets-simple_MLP_network}}.](figures/neural_nets/simple_MLP_network_values.png){#fig-neural_nets-simple_MLP_network_values}
+![Values of hidden units and output unit for the MLP shown in @fig-neural_nets-simple_MLP_network.](figures/neural_nets/simple_MLP_network_values.png){#fig-neural_nets-simple_MLP_network_values}
 
 
 As can be seen in the rightmost plot, at the output $y$, this neural net
@@ -666,7 +666,7 @@ variance of its column. Layernorm standardizes each element by the mean
 and variance of its row:
 
 
-![Batchnorm vs layernorm. Gray indicates the region over which mean and variance are computed. See also Figure 2 of \cite{wu2018group} for more such visualizations.](figures/neural_nets/batchnorm_vs_layernorm_diagram.png){#fig-neural_nets-batchnorm_vs_layernorm_diagram width=70%}
+![Batchnorm vs layernorm. Gray indicates the region over which mean and variance are computed. See also Figure 2 of [@wu2018group] for more such visualizations.](figures/neural_nets/batchnorm_vs_layernorm_diagram.png){#fig-neural_nets-batchnorm_vs_layernorm_diagram width=70%}
 
 
 One issue with batchnorm is that it requires processing a batch of

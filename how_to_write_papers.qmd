@@ -103,7 +103,7 @@ previous benchmarks, you should still compare with an algorithm that
 solves a related task, noting that the algorithm was designed for a
 different task.
 
-![prototypical table of results, from \cite{Owens2016}  Rows are different algorithms, or ablations of a favored algorithm. Columns are datasets or tasks, and the numbers indicate performance, with the best performances given in bold.](figures/papers/resultTable.png){width="75%" #fig-resultTable}
+![prototypical table of results, from [@Owens2016]. Rows are different algorithms, or ablations of a favored algorithm. Columns are datasets or tasks, and the numbers indicate performance, with the best performances given in bold.](figures/papers/resultTable.png){width="75%" #fig-resultTable}
 
 ### How to End the Paper
 
@@ -226,7 +226,7 @@ self-contained*. They should point out what readers are supposed to
 notice about the figure, to help both the full-paper reader and the
 figures-only reader. @fig-shapetime shows an example.
 
-![Figure and caption from \cite{FreemanShapetime}. The caption should be understandable by itself, and should point to what the reader should take away from the figure.](figures/papers/shapetimeFig.jpg){width="55%" #fig-shapetime}
+![Figure and caption from [@FreemanShapetime]. The caption should be understandable by itself, and should point to what the reader should take away from the figure.](figures/papers/shapetimeFig.jpg){width="55%" #fig-shapetime}
 
 Equations interposed with text can pose a challenge to the reader. Does
 the reader stop to work through each equation, or continue reading as

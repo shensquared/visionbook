@@ -170,7 +170,7 @@ sun. This is something we see often but rarely think about the origin of
 the spotlights that we see on the floor.
 
 In fact, the leaves of a tree create pinholes that produce images in
-many other situations. We will talk about pinhole cameras in .
+many other situations. We will talk about pinhole cameras in @sec-imaging.
 
 ## Horizontal or Vertical
 
@@ -216,7 +216,7 @@ width="100%"}
 
 The amount of blur is related to the car speed, the exposure time, and
 the distance between the camera and each object in the scene. We will
-talk more about how camera motion relates to distance in .
+talk more about how camera motion relates to distance in @sec-3D_motion_and_its_2D_projection.
 
 ## Accidents Happen
 
@@ -236,7 +236,7 @@ Despite this, other groupings are also possible.
 
 :::
 
- We learned about the generic view principle in , and this idea comes
+ We learned about the generic view principle in @sec-simplesystem, and this idea comes
 up a lot in computer vision. But it turns out that in most photographs
 it's easy to find accidents. This is because photos contain so many
 things, thousands of tiny images, and there are so many coincidences
@@ -266,11 +266,11 @@ because they did not handle exceptions to the rules.
 ## Cues for Support
 
 When can we tell by looking that one object supports another? Consider
-the ball over a surface depicted in . The drop shadow provides a strong
+the ball over a surface depicted in @fig-cues_for_suppport. The drop shadow provides a strong
 cue that the ball is above the surface in @fig-cues_for_suppport (a) and @fig-cues_for_suppport (c),
 while the slack string provides evidence for the ball being on the
 surface in figures @fig-cues_for_suppport (b) and
-@fig-cues_for_suppport (c). Only is a doctored photograph.
+@fig-cues_for_suppport (c). Only @fig-cues_for_suppport (c) is a doctored photograph.
 
 In which of these figures does the ball appear to be in contact with the
 ground plane?

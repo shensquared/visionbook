@@ -26,7 +26,7 @@ of intensity and color depending on the angles of the incoming and
 outgoing rays relative to the surface orientation.](figures/imaging/brdf.png){#fig-lightSpray width="75%"}
 
 Let an incident light ray be from direction $\mathbf{p}$ and of power,
-$\ell_{\texttt{in}}(\lambda)$, as a function of spectral wavelength $\lambda$ ().
+$\ell_{\texttt{in}}(\lambda)$, as a function of spectral wavelength $\lambda$ (@fig-lightSpray).
 The power of the outgoing light, reflected in the direction,
 $\mathbf{q}$, is determined by what is called the **bidirectional
 reflection distribution function** (BRDF), $F$, of the surface. If the
@@ -106,7 +106,7 @@ To associate the reflected light with surfaces in the world, we need to
 know which light rays came from which direction in space. That requires
 that we form an image, which we discuss next.
 
-## The Pinhole Camera and Image Formation {#sec:pinhole_camera_formation}
+## The Pinhole Camera and Image Formation {#sec-pinhole_camera_formation}
 
 Naively, we might wonder when looking at a blank wall, why we don't see
 an image of the scene facing that wall. The light reflected from the
@@ -248,7 +248,7 @@ systems that we will use:
     coordinates, that is, with the same $x$,$y$ coordinates (i.e., both
     images are identical apart from a flip).
 
--   **Image coordinates**, shown in , are typically measured in pixels.
+-   **Image coordinates**, shown in @fig-pinholeGeometry (b), are typically measured in pixels.
     Both the camera coordinate system $(x,y)$ and the image coordinate
     system $(n,m)$ are related by an affine transform as we will discuss
     later.

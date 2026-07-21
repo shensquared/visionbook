@@ -608,7 +608,7 @@ $$\begin{aligned}    \arg\min_{\theta}\max_{\phi} \mathbb{E}_{\mathbf{x},\mathbf
 
 
 :::{.column-margin}
-Note that this is a regular GAN objective rather than a conditional GAN, except that we have relabeled the variables compared to \eqref{eq-conditional_generative_models-x_to_y_GAN_learning_problem}, with $\mathbf{y}$ playing the role of $\mathbf{x}$ and $\mathbf{x}$ playing the role of $\mathbf{z}$.
+Note that this is a regular GAN objective rather than a conditional GAN, except that we have relabeled the variables compared to @eq-conditional_generative_models-x_to_y_GAN_learning_problem, with $\mathbf{y}$ playing the role of $\mathbf{x}$ and $\mathbf{x}$ playing the role of $\mathbf{z}$.
 :::
 
 Such a GAN would self-organize so that the

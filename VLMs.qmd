@@ -161,7 +161,7 @@ loss); terms for which $i == j$ are the positive pairs and we seek to
 maximize these dot product (they appear in both the numerator and
 denominator of the loss).
 
-![CLIP training for one batch of six language-image training examples. Green boxes are positive pairings (we seek to increase their value); these are the six training pairs. Red boxes are negative pairings (we seek to decrease their value); these are all other possible pairings within the batch. Inspired by figure 1 of \cite{radford2021learning](figures/vision_and_language/clip_training_fig.png){width="85%" #fig-vision_and_language-clip_training}
+![CLIP training for one batch of six language-image training examples. Green boxes are positive pairings (we seek to increase their value); these are the six training pairs. Red boxes are negative pairings (we seek to decrease their value); these are all other possible pairings within the batch. Inspired by figure 1 of [@radford2021learning].](figures/vision_and_language/clip_training_fig.png){width="85%" #fig-vision_and_language-clip_training}
 
 After training, we have a text encoder $f_t$ and an image encoder
 $f_\ell$ that map to the same embedding space. In this space, the angle

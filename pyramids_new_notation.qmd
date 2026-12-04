@@ -607,6 +607,5 @@ artifacts will also appear in overcompleted representations).
 
 :::{.column-margin}
 Another important framework for multiscale image analysis, not presented in this book, is **scale space**.
-\index{Scale space}
 For an in-depth presentation of this topic, we direct the reader to @Lindeberg1994.
 :::

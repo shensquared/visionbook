@@ -8,7 +8,7 @@ algorithm that solves past instances of the problem. This algorithm can
 then be applied to future instances of the problem.
 
 :::{.column-margin}
-Past and future do not necessarily refer to the calendar date; instead they refer to what the \textit{learner} has previously seen and what the learner will see next.
+Past and future do not necessarily refer to the calendar date; instead they refer to what the *learner* has previously seen and what the learner will see next.
 :::
 
 Because learning is itself an algorithm, it can be understood as a

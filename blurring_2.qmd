@@ -19,7 +19,7 @@ In this chapter, we will focus on linear filters for image blurring. We will des
 ## Box Filter
 
 Let's start with a very simple low-pass filter, the box filter.  
-\index{Filter!Box filter} In @sec-box_function, we presented the box function. The box filter uses a box function as the convolution kernel. 
+In @sec-box_function, we presented the box function. The box filter uses a box function as the convolution kernel.
 The box convolution kernel can be written as:
 
 $$
@@ -107,7 +107,7 @@ $$
 \text{box}_{1,0} \circ \text{box}_{1,0} = \left[1, 1, 1\right] \circ \left[1, 1, 1\right] = \left[1,2,3,2,1\right]
 $$
 
-The output is a **triangular filter** \index{Filter!Triangular filter} with length $2 \times (L-1)$, with $L=3$ the length of the box filter. When convolving two box filters of different lengths, the result will be a truncated triangle. Although that is not a problem at first sight, it means that if you blur an image twice with box filters, what you get is not the equivalent to blurring only once with a larger box filter.
+The output is a **triangular filter** with length $2 \times (L-1)$, with $L=3$ the length of the box filter. When convolving two box filters of different lengths, the result will be a truncated triangle. Although that is not a problem at first sight, it means that if you blur an image twice with box filters, what you get is not the equivalent to blurring only once with a larger box filter.
 
 The next low-pass filter addresses both of these issues.
 
@@ -117,7 +117,6 @@ One of the important blurring (low-pass) filters in computer vision is the Gauss
 The Gaussian filter is important because it is a good model for many naturally occurring filters. It also has several properties, as we will discuss here, that make it unique. 
 
 The Gaussian distribution is defined in continuous variables. In one dimension:
-\index{Filter!Gaussian filter}
 
 $$
 g(x; \sigma) = \frac{1}{\sqrt{2 \pi \sigma^2}} \exp{ \left( -\frac{x^2}{2 \sigma^2} \right) }
@@ -136,7 +135,6 @@ The parameter $\sigma$ adjusts the spatial extent of the Gaussian. The normaliza
 In order to use this filter in practice, we need to consider discrete locations and also approximate the function by a finite support function. In practice, we only need to consider samples within three standard deviations $x \in (-3\sigma, 3\sigma)$. At $3\sigma$, the amplitude of the Gaussian filter is around 1 percent of its central value. Unfortunately, many of the properties of the Gaussian filter that we will discuss later are only true in the continuous domain and are only approximated when using its discrete form. 
 
 For a given standard deviation parameter, $\sigma$, the discretized Gaussian kernel is $g \left[n, m; \sigma \right]$:
-\index{Filter!Gaussian filter!Discrete}
 
 $$
 g \left[ n,m; \sigma \right] = \exp{ \left( -\frac{n^2 + m^2}{2 \sigma^2} \right) }
@@ -243,7 +241,6 @@ In practice, there are very efficient discrete approximations to the Gaussian fi
 
 The binomial coefficients use the central limit theorem to approximate a Gaussian as successive convolutions of a very simple function. 
 The binomial coefficients form the **Pascal's triangle** as shown in @fig-pascaltriangle.
-\index{Pascal's triangle}
 
 ::: {layout-ncol=1 #fig-pascaltriangle}
 $$
@@ -301,7 +298,7 @@ $$
 B_{2n} \left[u\right] = (2+2 \cos (2 \pi u/N))^n
 $$
 
-The filter transfer function, $B_{2n}$, is real and positive. It is a **zero-phase filter**. \index{Filter!zero-phase}
+The filter transfer function, $B_{2n}$, is real and positive. It is a **zero-phase filter**.
 
 - **For all the binomial filters $b_n$, when they are convolved with the wave $\left[1,-1,1,-1,...\right]$, the result is the zero signal $\left[0,0,0,0,...\right]$.** This is a very nice property of binomial filters and will become very useful later when talking about downsampling an image (see @sec-downsampling_and_upsampling).
 
@@ -333,7 +330,6 @@ $$
 The filter $b_{2,2}$ has a DC gain of 16, so we will divide the convolution output by 16 so that the output image has a similar contrast to the input image. 
 
 @fig-boat_b_noise shows an image corrupted by high-frequency checkerboard-pattern noise. The next two images are the result of filtering the noisy image with a $3 \times 3$ box filter (middle) and with the $b_{2,2}$ binomial filter.
-\index{Checkerboard-pattern noise}
 The $3 \times 3$ box filter cannot completely eliminate the noise, while the binomial filter can perfectly cancel this checkerboard noise. Both the box and the binomial filter reduce the resolution of the input image.
 
 ::: {layout-ncol=3 #fig-boat_b_noise}

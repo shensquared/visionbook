@@ -54,9 +54,6 @@ $x_1$ and $x_2$, and one output, $y$. Let the incoming connection
 weights be $w_1 = 2$, $w_2 = 1$, and $b=0$. The values of $z$ and $y$,
 as a function of $x_1$ and $x_2$, are shown in @fig-neural_nets-perceptron_as_classifier.
 
-\caption{Value of hidden unit ($z$) and output unit ($y$) in a perceptron, as a function of the input data.}
-\label{fig-neural_nets-perceptron_as_classifier}
-
 ![Value of hidden unit ($z$) and output unit ($y$) in a perceptron, as a function of the input data.](figures/neural_nets/perceptron_as_classifier.png){#fig-neural_nets-perceptron_as_classifier}
 
 Notice that $y$ takes on values 0 or 1, so you can think of this as a
@@ -78,9 +75,6 @@ In @fig-neural_nets-fitting_a_perceptron, this
 optimization process corresponds to shifting and rotating the **decision
 boundary**, until you find a line that separates data labeled as $y = 0$
 from data labeled as $y = 1$.
-
-\caption{Different possible decision surfaces of a perceptron.}
-\label{fig-neural_nets-fitting_a_perceptron}
 
 ![Different possible decision surfaces of a perceptron.](figures/neural_nets/fitting_a_perceptron.png){#fig-neural_nets-fitting_a_perceptron}
 

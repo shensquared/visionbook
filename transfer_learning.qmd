@@ -485,8 +485,7 @@ Many of the methods we introduced previously follow a similar format:
 
 -   Adapt that component and/or other components.
 
-In table
-@tbl-generative_models-types_of_gen_model, we present the
+In @tbl-transfer_learning-types_of_transfer_learning, we present the
 relationship these methods by framing them all as empirical risk
 minimization with different components optimized during pretraining
 and/or during adaptation.
@@ -502,7 +501,7 @@ and/or during adaptation.
 | Probes / heads     | $\arg\min_{\textcolor{adapted_color}{\phi}} \mathbb{E}_{x,y}[\mathcal{L}(h_{\textcolor{adapted_color}{\phi}}(f_{\textcolor{pretrained_color}{\theta}}(x)), y)]$ | $h_{\textcolor{adapted_color}{\phi}}(f_{\textcolor{pretrained_color}{\theta}}(x))$ |
 | Learned loss       | $\arg\min_{\textcolor{adapted_color}{\theta}} \mathbb{E}_{x,y}[\textcolor{pretrained_color}{\mathcal{L}}(f_{\textcolor{adapted_color}{\theta}}(x), y)]$ | $f_{\textcolor{adapted_color}{\theta}}(x)$          |
 | Learned optimizer  | $\textcolor{pretrained_color}{\arg\min}_{\textcolor{adapted_color}{\theta}} \mathbb{E}_{x,y}[\mathcal{L}(f_{\textcolor{adapted_color}{\theta}}(x), y)]$ | $f_{\textcolor{adapted_color}{\theta}}(x)$          |
-: Different kinds of transfer learning presented as empirical risk minimization (ERM). *Notes*: The $\oplus$ symbol indicates concatenation or addition (or other kinds of signal combination). Domain adaptation does not map neatly to ERM so we omit it here. {#tbl-generative_models}
+: Different kinds of transfer learning presented as empirical risk minimization (ERM). *Notes*: The $\oplus$ symbol indicates concatenation or addition (or other kinds of signal combination). Domain adaptation does not map neatly to ERM so we omit it here. {#tbl-transfer_learning-types_of_transfer_learning}
 
 
 ## Sequence Models from the Lens of Adaptation

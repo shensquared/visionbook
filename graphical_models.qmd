@@ -207,7 +207,7 @@ denominator, $P(\mathbf{y})$, called the **evidence**, as it is constant
 with respect to the variables we seek to estimate, $\mathbf{x}$.
 
 :::{.column-margin}
-The stastician Harold Jeffreys wrote, "Bayes' theorem is to the theory of probability what Pythagorus' theorem is to geometry" \cite{Jeffreys1973}
+The stastician Harold Jeffreys wrote, "Bayes' theorem is to the theory of probability what Pythagorus' theorem is to geometry" [@Jeffreys1973]
 :::
 
 Typically, we make many observations, $\mathbf{y}$, of the variables of

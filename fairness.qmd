@@ -27,16 +27,16 @@ different groups of people or cultures. Entry points to this literature
 include a number of text and video sources, including
 @Kearns2020, @Gebru2020, @Hamidi2018, @Garvie2016, @Hutchinson2019, @Dwork2012, @barocas-hardt-narayanan, @Hardt2020.
 
-We review two topics: fairness and ethics. In , we describe some current
+We review two topics: fairness and ethics. In @sec-fairness_methods, we describe some current
 techniques. This is just a small sampling of work in this quickly
 evolving area, selected to intersect well with the material in the rest
 of this book. There is more literature and more subtleties than can be
 covered here. Even if our algorithms and datasets were completely free
 of bias, there are still many ethical concerns regarding the use of
-computer vision technology. In , we pose ethics questions that we
+computer vision technology. In @sec-ethics, we pose ethics questions that we
 encourage computer vision researchers to think about.
 
-## Fairness {#sect-fairness}
+## Fairness {#sec-fairness_methods}
 
 Modern computer vision algorithms are trained from data, and thus are
 influenced by the statistical make-up of the training data. Correlations
@@ -109,7 +109,7 @@ the right two photographs.
 
 One way to mitigate a biased dataset is to synthetically produce the
 images needed to provide the necessary balance or coverage. Generative
-adversarial networks (GANs), described in , can operate on a dataset to
+adversarial networks (GANs), described in @sec-generative_models, can operate on a dataset to
 generate sets of images similar to those of the dataset, but differing
 from each other in controlled ways, for example, with changes in the
 apparent gender, age, or race of depicted people. Such GANs have been
@@ -239,7 +239,7 @@ of the true population averages.
 
 
 
-## Ethics {#sect-ethics}
+## Ethics {#sec-ethics}
 
 Many ethical issues are outside of the traditional training and
 education of scientists or engineers, but ethics are important for

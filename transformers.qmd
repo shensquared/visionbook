@@ -683,7 +683,7 @@ from @dosovitskiy2020vit, showing where these additional pieces enter
 the picture.
 
 
-![The ViT transformer architecture~\cite{dosovitskiy2020vit}. This set of layers forms a computational block, shaded in gray, that can be repeated $L$ times for a depth $L$ ViT. To clarify where the parameters live in this architecture, we have colored all the edges with learnable parameters in blue (note that the MSA merge, \eqn{\ref{eqn:transformers:MSA_merge}}, is also learnable but not explicitly shown in this diagram).](figures/transformers/ViT_arch.png){#fig-transformers-ViT_arch width="40%"}
+![The ViT transformer architecture [@dosovitskiy2020vit]. This set of layers forms a computational block, shaded in gray, that can be repeated $L$ times for a depth $L$ ViT. To clarify where the parameters live in this architecture, we have colored all the edges with learnable parameters in blue (note that the MSA merge, @eq-transformers-MSA_merge, is also learnable but not explicitly shown in this diagram).](figures/transformers/ViT_arch.png){#fig-transformers-ViT_arch width="40%"}
 
 This architecture uses layer normalization (@sec-neural_nets-normalization_layers) before each attention
 layer and before each token-wise MLP layer. The normalization is done

@@ -26,7 +26,7 @@ angles from a single point, allowing a bright, sharp
 image.](figures/imaging/apertures_and_lenses.png){#fig-pinholes
 width="90%"}
 
-![Physical demonstration of the trade-offs illustrated in . (a) Gumby
+![Physical demonstration of the trade-offs illustrated in @fig-pinholes. (a) Gumby
 subject, illumination light, barrier with the three apertures, and white
 projection screen. Also, a light source is added to illuminate the
 subject. (b) Picture of Gumby. (c) Images formed by light through the
@@ -158,7 +158,7 @@ $$\theta_S = \frac{c}{R},
 $${#eq-ts2} where $R$ is the radius of the sphere, which has
 the desired property that $\theta_S \propto c$.
 
-![Relation between $R$ and $\theta_S$, in , for a spherical
+![Relation between $R$ and $\theta_S$, in @eq-ts2, for a spherical
 lens.](figures/imaging/sphereLens3.png){#fig-sphereLens width="30%"}
 
 Substituting into the focusing condition, yields the **Lensmaker's

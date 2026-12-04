@@ -759,7 +759,7 @@ channels. In both these cases we are learning to align co-occurring
 sensory signals. This kind of contrastive learning is schematized in
 @fig-representation_learning-contrastive_learning_colorization.
 
-![Contrastive learning from multiple views of the data. Figure inspired by \cite{tian2020contrastive](figures/representation_learning/contrastive_learning_colorization.png){width="53%" #fig-representation_learning-contrastive_learning_colorization}
+![Contrastive learning from multiple views of the data. Figure inspired by [@tian2020contrastive].](figures/representation_learning/contrastive_learning_colorization.png){width="53%" #fig-representation_learning-contrastive_learning_colorization}
 
 In @fig-representation_learning-contrastive_learning_colorization, we
 refer to the two co-occurring signals---color and grayscale---as two

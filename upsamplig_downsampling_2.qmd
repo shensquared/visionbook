@@ -20,7 +20,7 @@ discretized image.
 Aliasing in a system has consequences beyond the aesthetics of the final
 output. To illustrate the importance of aliasing when building vision
 systems in practice, let's consider the following simple system
-@rodríguezmuñoz2022aliasing:
+[@rodriguezmunoz2022aliasing]:
 
 $$\begin{aligned}
     u[n,m] &= \ell_{\texttt{in}}\left[n,m\right] \circ \left[-1, 1 \right]  & \quad\quad \triangleleft \quad \texttt{conv}\\
@@ -43,7 +43,7 @@ A convolution followed by decimation is also called **strided convolution** in t
 
 
 As we will discuss in this chapter, the decimation step introduces
-**aliasing**. As illustrated in , an attacker could use aliasing in a
+**aliasing**. As illustrated in @fig-simple-network, an attacker could use aliasing in a
 system to infiltrate a signal hidden in the high-spatial frequencies
 that could change the output in unexpected ways. In this toy example,
 the construction of the attack is as follows. Let
@@ -56,7 +56,7 @@ $z \left[n,m\right]$ is given by $$\label{equation:aliasing-attack}
 The attacked input image is
 $\ell_{\texttt{in}}\left[n,m\right]+ \epsilon z \left[n,m\right]$, where
 $\epsilon$ is the chosen adversarial strength. In this example we used
-$\epsilon=0.05$. As we can see in , the attacked input image is
+$\epsilon=0.05$. As we can see in @fig-simple-network, the attacked input image is
 indistinguishable from the original input,
 $\ell_{\texttt{in}}\left[n,m\right]$, and yet their outputs are
 completely different. The culprit for this bizarre effect is the strided
@@ -267,7 +267,7 @@ derivations intuitive. For 1D signals of length $N=16$, equation
 @eq-matrixformsubsampling has the visual form shown in
 @fig-aliasing_in_matrix_form:
 
-![Visual representation of \eqn{\@eq-matrixformsubsampling}.](figures/upsamplig_downsampling/aliasing_in_matrix_form.png){#fig-aliasing_in_matrix_form width=90%}
+![Visual representation of @eq-matrixformsubsampling.](figures/upsamplig_downsampling/aliasing_in_matrix_form.png){#fig-aliasing_in_matrix_form width=90%}
 
 
 Note that for the matrices $\mathbf{F}_{N}$ used here, we are not using

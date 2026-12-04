@@ -61,7 +61,7 @@ light rays travel parallel to each other and perpendicular to the camera
 plane. This type of projection produces images in which objects do not
 change size as they move closer or farther from the camera, and parallel
 lines in 3D remain parallel in the 2D image. This is different from the
-perspective projection, to be discussed in , where the image is formed
+perspective projection, to be discussed in @sec-pinhole_camera_formation, where the image is formed
 by the convergence of the light rays into a single point (focal point).
 If we do not take special care, most pictures taken with a camera will
 be better described by **perspective projection**, as shown in
@@ -650,7 +650,7 @@ One desired property of any vision system is its ability to
 **generalize** outside of the domain for which it was designed to
 operate. In the approach presented in this chapter, the domain of images
 the algorithm is expected to work on is defined by the assumptions
-described in . Later in the book, when we describe learning-based
+described in @sec-algo_simple_world. Later in the book, when we describe learning-based
 approaches, the training dataset will specify the domain. What happens
 when assumptions are violated? Or when the images contain configurations
 that we did not consider while designing the algorithm?

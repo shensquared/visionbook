@@ -228,7 +228,7 @@ avoid the vanishing and exploding gradients problem described in @sec-recurrent_
 
 
 :::{.column-margin}
-The presentation of LSTMs in this section draws inspiration from a great blog post by Chris Olah \cite{olah_lstms}.
+The presentation of LSTMs in this section draws inspiration from a great blog post by Chris Olah [@olah_lstms].
 :::
 
 An LSTM is like a little memory controller. It has a **cell state**,
